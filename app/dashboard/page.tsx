@@ -1,9 +1,11 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
+import { connection } from 'next/server'
 import ListingActions from './ListingActions'
 export const instant = false
 export default async function DashboardPage() {
+  await connection()
   const supabase = await createClient()
 
   const {

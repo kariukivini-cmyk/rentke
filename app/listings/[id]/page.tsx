@@ -1,12 +1,14 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
+import { connection } from 'next/server'
 export const instant = false
 export default async function ListingPage({
   params,
 }: {
   params: Promise<{ id: string }>
 }) {
+  await connection()
   const { id } = await params
   const supabase = await createClient()
 
